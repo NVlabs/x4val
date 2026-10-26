@@ -1,0 +1,9 @@
+# @package _global_
+defaults:
+  - /exp/geographic_transfer/x4val
+  - _self_
+
+method:
+  learning_algorithm:
+    loss:
+      _target_: x4val.learning.neural.MSELoss

@@ -1,0 +1,30 @@
+[project]
+name = "x4val"
+version = "0.1.0"
+description = "Leveraging auxiliary data for variance-reduced metric evaluation."
+requires-python = ">=3.12"
+license-files = ["LICENSE.txt"]
+dependencies = [
+  "numpy",
+  "scikit-learn",
+  "pandas==2.3.3",
+  "pyarrow",
+  "scipy>=1.17.0",
+  "hydra-core",
+  "torch",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+test = ["pytest", "x4val[plots]"]
+
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = ["scripts/**", "tests/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

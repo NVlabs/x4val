@@ -1,0 +1,10 @@
+# @package _global_
+# Paper Section 5.1: source US evaluations and target Germany evaluations.
+dataset_parquet: ${data_dir}/geographic_transfer/target.parquet
+auxiliary_scenario_parquet: ${data_dir}/geographic_transfer/scenarios.parquet
+auxiliary_dataset_parquets: []
+auxiliary_datasets_in_dist: false
+metric_key: fde
+control_variate_keys: []
+feature_keys: [feature, v_x, v_y, a_x, a_y]
+feature_dim: 772

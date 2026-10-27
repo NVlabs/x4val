@@ -41,7 +41,6 @@ class OptimizedMetricPredictor:
         cv_np = dataset[control_variate_keys].to_numpy()
         all_cv_np = np.concatenate([cv_np, pred_np[:, None]], axis=1)
         beta = optimize_beta(metric_np, all_cv_np, paired_unpaired_ratio)
-        print(f"{beta=}")
         return cls(base_predictor, beta)
 
     def predict(

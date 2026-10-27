@@ -851,5 +851,4 @@ class AmortizedMetaLearning(LearningAlgorithm):
         beta = control_variates.optimize_beta(
             metric_np, all_cv_np, paired_unpaired_ratio
         )
-        print(f"{beta=}")
         return _OptimizedMetaLearningPredictor(base_predictor, beta)

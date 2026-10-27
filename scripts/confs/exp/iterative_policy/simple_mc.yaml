@@ -1,0 +1,5 @@
+# @package _global_
+defaults:
+  - /exp/iterative_policy/_base
+  - override /method: simple_mc
+  - _self_

@@ -1,0 +1,11 @@
+# @package _global_
+defaults:
+  - /exp/geographic_transfer/_base
+  - override /method: x4val
+  - _self_
+
+auxiliary_dataset_parquets:
+  - ${data_dir}/geographic_transfer/source.parquet
+method:
+  num_folds: 4
+  optimize_beta: none

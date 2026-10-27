@@ -159,8 +159,6 @@ class PretrainFinetune(LearningAlgorithm):
         trained model, so they can safely share a cached checkpoint.
 
         Excluded intentionally:
-        - `optimize_linear_weights`: linear weight optimization runs after cache load and
-          is too cheap to cache; excluding it means toggling this flag never causes a miss.
         - `dl_kwargs.num_workers`: infrastructure param, does not affect weights.
         """
         if hasattr(self.model_constructor, "keywords"):
@@ -291,8 +289,6 @@ class PretrainFinetune(LearningAlgorithm):
 
         # --- Training loop ---
         for epoch in range(num_epochs):
-            total_loss = 0
-            total_examples = 0
             pbar = tqdm(dataloader)
             pbar.set_description(f"Epoch {epoch} / {num_epochs}")
             for feature_batch, metric_batch in pbar:
@@ -302,13 +298,9 @@ class PretrainFinetune(LearningAlgorithm):
                 optim.zero_grad()
                 pred_batch = model(feature_batch)
                 loss = loss_fn(pred_batch, norm_metric_batch, paired_unpaired_ratio)
-                total_loss += loss.item()
-                total_examples += 1
                 pbar.set_postfix(loss=loss.item())
                 loss.backward()
                 optim.step()
-            mean_loss = total_loss / total_examples
-            print(f"{mean_loss}")
 
             if val_df is not None:
                 val_loss = self._compute_val_loss(

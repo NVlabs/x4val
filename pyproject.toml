@@ -16,8 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-plots = ["matplotlib"]
-test = ["pytest", "x4val[plots]"]
+test = ["pytest"]
 
 [build-system]
 requires = ["uv_build>=0.10.2,<0.11.0"]

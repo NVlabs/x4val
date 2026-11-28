@@ -1,0 +1,24 @@
+defaults:
+  - config
+  - override method: x4val
+  - _self_
+
+data_dir: outputs/synthetic-data
+dataset_parquet: ${data_dir}/target.parquet
+auxiliary_dataset_parquets: [ "${data_dir}/auxiliary.parquet" ]
+auxiliary_scenario_parquet: ${data_dir}/scenarios.parquet
+auxiliary_datasets_in_dist: false
+metric_key: score
+feature_keys: [x]
+feature_dim: 1
+
+method:
+  learning_algorithm:
+    device: cpu
+    cache_dir: null
+    pretrain_epochs: 10
+    train_epochs: 5
+    model_constructor:
+      hidden_dim: 32
+    dl_kwargs:
+      num_workers: 0

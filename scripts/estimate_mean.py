@@ -34,14 +34,6 @@ def maybe_subsample(df: pd.DataFrame, limit: int | float | None = None):
     return df
 
 
-def read_dataset(filename: str) -> pd.DataFrame:
-    path = Path(filename)
-    with path.open("rb") as f:
-        if f.read(64).startswith(b"version https://git-lfs.github.com/spec/v1"):
-            raise ValueError(f"{path} is an LFS pointer. Run git lfs pull first.")
-    return pd.read_parquet(path)
-
-
 @hydra.main(config_path="confs/", config_name="config", version_base="1.3")
 def main(cfg: X4ValConfig):
     print(OmegaConf.to_yaml(cfg))
@@ -51,11 +43,11 @@ def main(cfg: X4ValConfig):
 
     # Load datasets
     print(f"Loading dataset from {cfg.dataset_parquet}...")
-    dataset = maybe_subsample(read_dataset(cfg.dataset_parquet), cfg.limit_dataset)
+    dataset = maybe_subsample(pd.read_parquet(cfg.dataset_parquet), cfg.limit_dataset)
 
     print(f"Loading auxiliary datasets: {cfg.auxiliary_dataset_parquets}...")
     auxiliary_datasets = [
-        maybe_subsample(read_dataset(filename), cfg.limit_auxiliary_dataset)
+        maybe_subsample(pd.read_parquet(filename), cfg.limit_auxiliary_dataset)
         for filename in cfg.auxiliary_dataset_parquets
     ]
 
@@ -63,7 +55,7 @@ def main(cfg: X4ValConfig):
     if cfg.auxiliary_scenario_parquet is not None:
         print(f"Loading auxiliary scenarios: {cfg.auxiliary_scenario_parquet}...")
         auxiliary_scenarios = maybe_subsample(
-            read_dataset(cfg.auxiliary_scenario_parquet),
+            pd.read_parquet(cfg.auxiliary_scenario_parquet),
             cfg.limit_auxiliary_scenarios,
         )
     else:

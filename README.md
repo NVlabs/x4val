@@ -16,43 +16,44 @@ uv run scripts/estimate_mean.py --help
 Alternatively, install the package with `pip install -e .` and run the script
 with `python scripts/estimate_mean.py` from this checkout.
 
-## Run the driving studies from the paper
+## Try X4Val with synthetic data
 
-The prepared evaluation datasets are included through Git LFS. Download their
-contents after cloning (a normal LFS-enabled clone does this automatically):
+This release provides the estimators and a synthetic example. The driving-study
+datasets from the paper are excluded.
 
-```bash
-git lfs install
-git lfs pull
-```
-
-Select an experiment preset using Hydra. For example:
+From the repository root, generate a small example and run X4Val on CPU:
 
 ```bash
-# Paper Section 5.1: US auxiliary evaluations → Germany target FDE
-uv run scripts/estimate_mean.py exp=geographic_transfer/x4val
-
-# Paper Section 5.2: earlier policies → current-policy closed-loop performance
-uv run scripts/estimate_mean.py exp=iterative_policy/x4val
+uv run scripts/make_synthetic_data.py
+uv run scripts/estimate_mean.py --config-name synthetic
 ```
 
-### Single-seed experiments and plots
+The generator creates three tables under `outputs/synthetic-data/`. The target
+table contains measured scores, the auxiliary table contains scores from a
+related policy, and the scenario table contains features for additional draws
+from the target population. The target score has a known population mean of 3.
+The runner prints its estimate and 95% confidence interval and writes them to
+`results.json` in the Hydra run directory under `outputs/`.
 
-Run all methods once on CPU (seed 42) and generate the two driving-study plots:
+## Estimate a metric on your own data
+
+Supply a Parquet table with one row per evaluation. For a Monte Carlo baseline,
+give the runner the path and the name of the numeric metric column:
 
 ```bash
-uv run --extra plots scripts/reproduce_paper.py
+uv run scripts/estimate_mean.py dataset_parquet=/path/to/target.parquet metric_key=score
 ```
 
-The script runs the four geographic target-data sizes from Figure 2 and the
-iterative-policy methods from Figure 4. It saves a 1×2 figure (`comparison.png`,
-`.svg`, and `.pdf`), `summary.csv`, exact commands, logs, and per-case results
-under `outputs/paper-seed42/`.
+For X4Val, adapt [the synthetic configuration](scripts/confs/synthetic.yaml)
+to your inputs. Set `feature_keys` to the predictor columns and `feature_dim`
+to their total width after concatenation (one per scalar, or the length of a
+fixed-width vector). Supply those features and the measured metric in both the
+target and auxiliary evaluation tables. The additional scenario table needs
+the features and any configured control variates. Set
+`auxiliary_datasets_in_dist: true` only when the auxiliary scenarios are drawn
+from the target scenario distribution and can also contribute to estimation.
 
-## Unit Tests
-
-The tests create small synthetic Parquet fixtures and exercise all ten
-study/method presets with short training budgets.
+## Tests
 
 ```bash
 uv run --extra test pytest

@@ -1,5 +1,0 @@
-# @package _global_
-defaults:
-  - /exp/geographic_transfer/_base
-  - override /method: cppi
-  - _self_

@@ -60,7 +60,7 @@ uv run --extra test pytest
 
 ## License
 
-This code is made available under the Nvidia Source Code License-NC.
+This code is made available under the NVIDIA Source Code License (1-way commercial).
 See [LICENSE.txt](LICENSE.txt) for the terms.
 
 ## Citation

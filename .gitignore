@@ -29,3 +29,17 @@ outputs/
 !/data/iterative_policy/auxiliary_train50.parquet
 !/data/iterative_policy/scenarios.parquet
 !/data/iterative_policy/target.parquet
+
+# Prepared Halos tutorial data
+!/data/tutorial/
+/data/tutorial/**
+!/data/tutorial/**/
+!/data/tutorial/README.md
+!/data/tutorial/SHA256SUMS
+!/data/tutorial/a2e/germany/pairs.parquet
+!/data/tutorial/a2e/germany/unpaired_open_loop.parquet
+!/data/tutorial/a2e/nominal/pairs.parquet
+!/data/tutorial/a2e/nominal/unpaired_open_loop.parquet
+!/data/tutorial/a2e/us/pairs.parquet
+!/data/tutorial/older-policy-b/pairs.parquet
+!/data/tutorial/older-policy-c/pairs.parquet

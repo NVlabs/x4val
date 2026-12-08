@@ -49,6 +49,12 @@ iterative-policy methods from Figure 4. It saves a 1×2 figure (`comparison.png`
 `.svg`, and `.pdf`), `summary.csv`, exact commands, logs, and per-case results
 under `outputs/paper-seed42/`.
 
+## Halos tutorial data
+
+Prepared inputs for the Halos SAFE Open Workflows tutorial are in
+[`data/tutorial`](data/tutorial/README.md), with download instructions, schemas,
+and checksums. Use the matching workflows code for these experiments.
+
 ## Unit Tests
 
 The tests create small synthetic Parquet fixtures and exercise all ten

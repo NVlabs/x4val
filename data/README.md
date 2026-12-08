@@ -17,3 +17,10 @@ Paths in the table below are relative to `data/`.
 | `iterative_policy/target.parquet` | Current-policy evaluations | 200 |
 | `iterative_policy/scenarios.parquet` | Additional current-policy scenarios used without closed-loop metrics | 257 |
 | `iterative_policy/auxiliary_train{10,20,50,100,200}.parquet` | Five earlier policies, named by the number of training-data chunks used for each policy | 1,000 per file |
+
+## Halos tutorial datasets
+
+Seven additional tables for the Halos tutorial's direct-control-variate,
+historical-policy, and geographic-transfer experiments are available in
+[`tutorial/`](tutorial/README.md). These have their own schema and workflow; the
+paper experiment presets above do not apply unchanged.

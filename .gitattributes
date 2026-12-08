@@ -1,3 +1,4 @@
 * text=auto
 data/geographic_transfer/*.parquet filter=lfs diff=lfs merge=lfs -text
 data/iterative_policy/*.parquet filter=lfs diff=lfs merge=lfs -text
+data/tutorial/**/*.parquet filter=lfs diff=lfs merge=lfs -text

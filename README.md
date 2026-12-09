@@ -52,8 +52,8 @@ under `outputs/paper-seed42/`.
 ## Halos tutorial data
 
 Prepared inputs for the Halos SAFE Open Workflows tutorial are in
-[`data/tutorial`](data/tutorial/README.md), with download instructions, schemas,
-and checksums. Use the matching workflows code for these experiments.
+[`data/tutorial`](data/tutorial/README.md), along with the file descriptions,
+column definitions, and checksums.
 
 ## Unit Tests
 

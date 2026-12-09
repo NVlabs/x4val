@@ -1,28 +1,16 @@
 # Halos X4Val tutorial data
 
-These seven prepared Parquet tables support Codes 7–9 of the Halos SAFE Open
-Workflows tutorial: direct control variates, historical-policy training, and
-US-to-Germany transfer. They contain metrics and precomputed Safety Reasoner
-features, so these statistical experiments do not require simulation, embedding
-inference, or PCA fitting. They are separate from the paper datasets in
+These seven prepared Parquet tables support three experiments (Codes 7–9) in
+the [Halos SAFE Open Workflows tutorial](https://github.com/NVlabs/halos-safe-open-platform)
+on direct control variates, historical-policy training, and US-to-Germany transfer.
+They contain metrics and precomputed Safety Reasoner features, so these statistical
+experiments do not require simulation, embedding inference, or PCA fitting.
+They are separate from the paper datasets in
 `data/geographic_transfer` and `data/iterative_policy`.
 
 The tables are preserved unchanged from the reference experiment inputs,
 including additional metrics for experimentation. Their total size is 16,082,341
-bytes (about 16 MB). File checksums are in `SHA256SUMS`.
-
-## Download and verify
-
-From the X4Val repository root:
-
-```bash
-git lfs install
-git lfs pull --include='data/tutorial/**/*.parquet' --exclude=''
-(cd data/tutorial && sha256sum -c SHA256SUMS)
-```
-
-This requires a revision containing this dataset. Git LFS pointer files are not
-Parquet data; retrieve the LFS payloads before use.
+bytes (about 16 MB). File checksums are in [SHA256SUMS](SHA256SUMS).
 
 ## Layout
 
@@ -67,25 +55,3 @@ The fitted basis is not included here; these files already contain its outputs.
 Additional columns retain mean/min/max reductions for OL TTC, collision kinetic
 energy, and clearance at 1, 2, 3, 4, and 6.4 seconds. The tutorial selects only the
 columns listed above; retaining the other metrics does not add model inputs.
-
-## Running the experiments
-
-Use the matching tutorial and estimator code in
-[NVlabs/halos-safe-open-platform](https://github.com/NVlabs/halos-safe-open-platform).
-Set its `paths.tutorial_data_root` to the absolute path of this `data/tutorial`
-directory. Keep the subdirectory names above when copying the files elsewhere.
-
-Codes 7–9 use the workflows estimator and, for Codes 8 and 9, its three-member
-ensemble. The reference workflow pins X4Val commit
-`34b35910cba5e1197cd3e9f47ecfc0d352fe8300`. The ensemble uses four folds, split seed
-42, initialization seeds 42/43/44, and 69 inputs: the 64 embedding components,
-three egomotion values, and two OL metrics. Historical/US data are used for
-training; the target population supplies the estimation samples.
-
-The existing X4Val paper experiment presets select different metrics and feature
-columns and must not be used unchanged with these tables. These files are
-readable by the standalone X4Val loader with matching configuration, but the
-workflows ensemble is required to reproduce that tutorial's reference setup.
-
-This dataset commit supplies inputs only. End-to-end verification of the public
-download and tutorial commands is a separate release check.

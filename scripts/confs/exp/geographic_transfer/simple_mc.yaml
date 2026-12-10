@@ -1,0 +1,5 @@
+# @package _global_
+defaults:
+  - /exp/geographic_transfer/_base
+  - override /method: simple_mc
+  - _self_
